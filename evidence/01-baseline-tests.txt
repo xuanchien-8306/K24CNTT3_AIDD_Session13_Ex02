@@ -1,0 +1,191 @@
+﻿
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 35.3166
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 39.9622
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 42.753
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 48.6784
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 68.7578
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 35.7313
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 6.8066
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 40.1219
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 37.7908
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 25.6155
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 4.6845
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 26.8545
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 19.4546
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 30.8007
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 945.1101
+  type: 'suite'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 6.6455
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 1.1843
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 2.6531
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 2.8793
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.2323
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.2426
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.2696
+      type: 'test'
+      ...
+    1..7
+ok 2 - date helpers
+  ---
+  duration_ms: 19.0877
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: rejects a title made of spaces only
+    ok 1 - rejects a title made of spaces only
+      ---
+      duration_ms: 24.0955
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 2 - rejects a date that does not exist
+      ---
+      duration_ms: 7.2187
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 3 - rejects a room that does not exist
+      ---
+      duration_ms: 9.7016
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 4 - moves a booking to a free time
+      ---
+      duration_ms: 54.1829
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 5 - refuses to move a booking onto another one
+      ---
+      duration_ms: 65.7272
+      type: 'test'
+      ...
+    1..5
+ok 3 - Booking API safety
+  ---
+  duration_ms: 713.6077
+  type: 'suite'
+  ...
+1..3
+# tests 26
+# suites 3
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1173.6802

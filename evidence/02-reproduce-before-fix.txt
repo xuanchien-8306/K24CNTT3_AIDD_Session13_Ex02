@@ -1,0 +1,133 @@
+========================================
+Case #1: POST /api/bookings - JSON sai cú pháp
+API: POST /api/bookings
+Payload: "{bad"
+HTTP Status: CONNECTION FAILED / NO RESPONSE (fetch failed - ECONNRESET)
+Health check after request (/api/health): DEAD (Server crashed!)
+Server exitCode: 1
+--- Terminal STDERR ---
+(node:9284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/Admin/Documents/ADV-K24/SS13/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+========================================
+Case #2: POST /api/bookings - Body rỗng
+API: POST /api/bookings
+Payload: ""
+HTTP Status: CONNECTION FAILED / NO RESPONSE (fetch failed - ECONNRESET)
+Health check after request (/api/health): DEAD (Server crashed!)
+Server exitCode: 1
+--- Terminal STDERR ---
+(node:7444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/Admin/Documents/ADV-K24/SS13/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+========================================
+Case #3: POST /api/bookings - Null
+API: POST /api/bookings
+Payload: "null"
+HTTP Status: CONNECTION FAILED / NO RESPONSE (fetch failed - ECONNRESET)
+Health check after request (/api/health): DEAD (Server crashed!)
+Server exitCode: 1
+--- Terminal STDERR ---
+(node:7376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///C:/Users/Admin/Documents/ADV-K24/SS13/homework-session-13-bank/ex02/app/server/index.js:112
+      roomId,
+      ^
+
+TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+    at Server.<anonymous> (file:///C:/Users/Admin/Documents/ADV-K24/SS13/homework-session-13-bank/ex02/app/server/index.js:112:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+========================================
+Case #4: POST /api/bookings - Thiếu trường bắt buộc
+API: POST /api/bookings
+Payload: "{\"roomId\":1,\"owner\":\"Nam\"}"
+HTTP Status: 400
+Response Body: {"error":"Thông tin chưa hợp lệ"}
+Health check after request (/api/health): ALIVE (200 OK)
+Server exitCode: null
+--- Terminal STDERR ---
+(node:13336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+========================================
+Case #5: POST /api/bookings - Sai kiểu dữ liệu
+API: POST /api/bookings
+Payload: "{\"roomId\":true,\"owner\":123,\"title\":[\"hop\"],\"date\":20301220,\"startTime\":900,\"endTime\":1000}"
+HTTP Status: 400
+Response Body: {"error":"Thông tin chưa hợp lệ"}
+Health check after request (/api/health): ALIVE (200 OK)
+Server exitCode: null
+--- Terminal STDERR ---
+(node:11528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+========================================
+Case #6: PATCH /api/bookings/1/cancel - JSON sai cú pháp
+API: PATCH /api/bookings/1/cancel
+Payload: "{bad"
+HTTP Status: CONNECTION FAILED / NO RESPONSE (fetch failed - ECONNRESET)
+Health check after request (/api/health): DEAD (Server crashed!)
+Server exitCode: 1
+--- Terminal STDERR ---
+(node:4108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/Admin/Documents/ADV-K24/SS13/homework-session-13-bank/ex02/app/server/index.js:201:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+========================================
+Case #7: PATCH /api/bookings/1/cancel - Null
+API: PATCH /api/bookings/1/cancel
+Payload: "null"
+HTTP Status: 200
+Response Body: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Health check after request (/api/health): ALIVE (200 OK)
+Server exitCode: null
+--- Terminal STDERR ---
+(node:14444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+========================================
+Case #8: PATCH /api/bookings/1/cancel - Sai kiểu dữ liệu (scope: 123)
+API: PATCH /api/bookings/1/cancel
+Payload: "{\"scope\":123}"
+HTTP Status: 200
+Response Body: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Health check after request (/api/health): ALIVE (200 OK)
+Server exitCode: null
+--- Terminal STDERR ---
+(node:10384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+========================================
+Case #9: PATCH /api/bookings/1/cancel - Body rỗng
+API: PATCH /api/bookings/1/cancel
+Payload: ""
+HTTP Status: 200
+Response Body: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Health check after request (/api/health): ALIVE (200 OK)
+Server exitCode: null
+--- Terminal STDERR ---
+(node:13544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

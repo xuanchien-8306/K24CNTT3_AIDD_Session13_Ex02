@@ -1,0 +1,83 @@
+Started single server process (npm run server), PID: 14640
+----------------------------------------
+Case #1: POST /api/bookings - JSON sai cú pháp
+API: POST /api/bookings
+Payload: "{bad"
+HTTP Status: 400
+Response Body: {"error":"Dữ liệu JSON không hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #2: POST /api/bookings - Body rỗng
+API: POST /api/bookings
+Payload: ""
+HTTP Status: 400
+Response Body: {"error":"Dữ liệu gửi lên không được để trống"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #3: POST /api/bookings - Null
+API: POST /api/bookings
+Payload: "null"
+HTTP Status: 400
+Response Body: {"error":"Dữ liệu gửi lên phải là một đối tượng JSON hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #4: POST /api/bookings - Thiếu trường bắt buộc
+API: POST /api/bookings
+Payload: "{\"roomId\":1,\"owner\":\"Nam\"}"
+HTTP Status: 400
+Response Body: {"error":"Thông tin chưa hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #5: POST /api/bookings - Sai kiểu dữ liệu
+API: POST /api/bookings
+Payload: "{\"roomId\":true,\"owner\":123,\"title\":[\"hop\"],\"date\":20301220,\"startTime\":900,\"endTime\":1000}"
+HTTP Status: 400
+Response Body: {"error":"Thông tin chưa hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #6: PATCH /api/bookings/1/cancel - JSON sai cú pháp
+API: PATCH /api/bookings/1/cancel
+Payload: "{bad"
+HTTP Status: 400
+Response Body: {"error":"Dữ liệu JSON không hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #7: PATCH /api/bookings/1/cancel - Null
+API: PATCH /api/bookings/1/cancel
+Payload: "null"
+HTTP Status: 400
+Response Body: {"error":"Dữ liệu gửi lên phải là một đối tượng JSON hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #8: PATCH /api/bookings/1/cancel - Sai kiểu dữ liệu (scope: 123)
+API: PATCH /api/bookings/1/cancel
+Payload: "{\"scope\":123}"
+HTTP Status: 400
+Response Body: {"error":"Phạm vi hủy lịch không hợp lệ"}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Case #9: POST /api/bookings - Request hợp lệ xác nhận server hoạt động bình thường
+API: POST /api/bookings
+Payload: "{\"roomId\":1,\"owner\":\"Nam\",\"title\":\"Kiểm chứng sau sửa lỗi\",\"date\":\"2030-07-01\",\"startTime\":\"09:00\",\"endTime\":\"10:00\"}"
+HTTP Status: 201
+Response Body: {"ok":true}
+Health check (/api/health): ALIVE (200 OK)
+Server exitCode: null
+----------------------------------------
+Final Server exitCode (still running before clean stop): null
+Server STDOUT:
+> server
+> node server/index.js
+
+App listening on port 5191
+Server STDERR:
+(node:13028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
